@@ -171,3 +171,9 @@
     window.open(url, '_blank', 'noopener');
   });
 })();
+
+(function () {
+  var p = document.getElementById('pestana'), r = document.getElementById('reserva');
+  if (!p || !r || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function (e) { p.classList.toggle('oculta', e[0].isIntersecting); }, { threshold: 0.15 }).observe(r);
+})();

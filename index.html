@@ -48,7 +48,7 @@
   <section class="maison" id="chef">
     <div class="ancho maison-grid">
       <div>
-        <h2><span class="cur">Florent</span> <span class="gou">Villard</span></h2>
+        <h2><span class="cur">Notre</span> <span class="gou">histoire</span></h2>
         <p class="entrada" id="historia">Detrás de Le Chef Gourmet hay un chef francés que cocina en Antioquia.</p>
         <div id="bio">
           <p>En su mesa las recetas francesas conviven con la tradición italiana de la pasta fresca. El tagliatelle es artesanal, los guisos se cocinan lentamente y cada plato necesita su tiempo.</p>
@@ -56,7 +56,7 @@
         </div>
         <div class="acciones"><a class="boton boton-vino" href="#reserva">Sentarse a su mesa</a></div>
       </div>
-      <figure class="arco" id="retrato"><div class="sin-foto"><span aria-hidden="true">⚜</span><p>Retrato de Florent Villard<br>próximamente</p></div></figure>
+      <figure class="trio" id="retrato"><img src="public/images/pates-noir-alto.webp" alt="Tagliatelle a la tinta de calamar" loading="lazy"><img src="public/images/lasagna.webp" alt="Lasaña artesanal" loading="lazy"><img src="public/images/salmon.webp" alt="Salmón con pasta fresca" loading="lazy"></figure>
     </div>
   </section>
 
@@ -66,7 +66,7 @@
     </figure>
     <div class="savoir-texto">
       <h2 id="t-savoir"><span class="cur">Le Bourguignon</span> <span class="gou">de cerca</span></h2>
-      <p>Toque cada punto de la cocotte para descubrir lo que lleva nuestro guiso.</p>
+      <p>Toque cada punto para ver qué lleva.</p>
       <div class="detalle" aria-live="polite"><h3 id="ing-nombre"></h3><p id="ing-texto"></p></div>
       <a class="boton boton-linea" href="#carta">Verlo en la carta</a>
     </div>
@@ -99,8 +99,8 @@
     <figure><img src="public/images/pasta-fresca.webp" alt="Tagliatelle fresco saliendo de la máquina de cortar" loading="lazy"></figure>
     <div class="pasta-in">
       <h2 id="t-pasta"><span class="cur">Pasta fresca</span> <span class="gou">para su casa</span></h2>
-      <p class="entrada">Sin cocinar, recién hecha por el chef, para que la prepare en su cocina.</p>
-      <p>Cada <strong id="dia-pasta"></strong> hacemos pasta fresca para llevar. Se prepara por encargo: escríbanos antes y la apartamos para usted.</p>
+      <p class="entrada">Recién hecha, para cocinar en su casa.</p>
+      <p>Cada <strong id="dia-pasta"></strong>, por encargo. Escríbanos antes y la apartamos.</p>
       <div class="acciones"><a class="boton boton-vino" data-wa="Hola, quisiera encargar pasta fresca sin cocinar para llevar. Cantidad: " target="_blank" rel="noopener">Encargar pasta fresca</a></div>
     </div>
   </section>
@@ -109,7 +109,7 @@
     <figure><img src="public/images/empanadas.webp" alt="Empanadas doradas con salsa verde" loading="lazy"></figure>
     <div class="eventos-texto">
       <h2 id="t-ev"><span class="gou">Para sus</span> <span class="cur">eventos</span></h2>
-      <p>Preparamos productos especiales por encargo para celebraciones y reuniones.</p>
+      <p>Productos por encargo para celebraciones y reuniones.</p>
       <form id="form-ev" novalidate>
         <div class="ev-fila"><label for="ev-emp">Empanaditas<small id="ev-precio"></small></label><input id="ev-emp" type="number" min="0" step="1" value="0" inputmode="numeric"></div>
         <div class="ev-fila"><label for="ev-san">Sándwiches de pollo<small>Precio según el pedido</small></label><input id="ev-san" type="number" min="0" step="1" value="0" inputmode="numeric"></div>
@@ -144,11 +144,19 @@
     </div>
   </section>
 
+  <section class="insta" aria-labelledby="t-ig">
+    <div class="ancho">
+      <h2 id="t-ig"><span class="cur">Síganos</span> <span class="gou">en Instagram</span></h2>
+      <div class="insta-grid"><a href="#" data-ig target="_blank" rel="noopener" aria-label="Ver en Instagram"><img src="public/images/bourguignon.webp" alt="Bœuf Bourguignon" loading="lazy"></a><a href="#" data-ig target="_blank" rel="noopener" aria-label="Ver en Instagram"><img src="public/images/pates-noir.webp" alt="Pasta a la tinta de calamar" loading="lazy"></a><a href="#" data-ig target="_blank" rel="noopener" aria-label="Ver en Instagram"><img src="public/images/lasagna.webp" alt="Lasaña" loading="lazy"></a><a href="#" data-ig target="_blank" rel="noopener" aria-label="Ver en Instagram"><img src="public/images/macaron.webp" alt="Macarons" loading="lazy"></a><a href="#" data-ig target="_blank" rel="noopener" aria-label="Ver en Instagram"><img src="public/images/salmon.webp" alt="Salmón" loading="lazy"></a><a href="#" data-ig target="_blank" rel="noopener" aria-label="Ver en Instagram"><img src="public/images/mousse.webp" alt="Mousse" loading="lazy"></a></div>
+      <p><a data-ig target="_blank" rel="noopener">@le.chefgourmet</a></p>
+    </div>
+  </section>
+
   <section class="reserva" id="reserva">
     <div class="ancho reserva-grid">
       <div id="visita">
         <h2><span class="cur">Reserve</span> <span class="gou">su mesa</span></h2>
-        <p>Elija el día y cuántos serán. Su solicitud se envía por WhatsApp y la casa le confirma la disponibilidad.</p>
+        <p>Elija día y personas. La solicitud llega por WhatsApp y la casa confirma.</p>
         <ul class="datos">
           <li><strong>WhatsApp</strong><span><span id="tel"></span> <button type="button" id="copiar">Copiar número</button></span></li>
           <li><strong>Instagram</strong><a data-ig target="_blank" rel="noopener">@le.chefgourmet</a></li>
@@ -179,6 +187,8 @@
   <p class="adios">À bientôt</p>
   <p>Un pedacito de Francia en Rionegro.</p>
 </footer>
+
+<a class="pestana" id="pestana" href="#reserva">Reservar</a>
 
 <a class="flotante" data-wa="Hola, Le Chef Gourmet. Quisiera más información." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
   <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M16 3.5a12.5 12.5 0 0 0-10.7 19L3.5 28.5l6.2-1.7A12.5 12.5 0 1 0 16 3.5Z"/><path fill="currentColor" d="M11.6 9.6c.4 0 .8 0 1.100.8l1.300 3.100c.100.300.100.500-.100.800l-.900 1.100c-.200.200-.2.4 0 .7 1.200 2.100 2.900 3.500 5 4.400.300.100.500.100.700-.1l1.200-1.500c.2-.3.500-.3.8-.2l3 1.400c.4.200.6.300.6.600 0 1.400-1 2.900-2.400 3.300-1.300.4-3 .5-6-.800-3.600-1.600-6-5.200-6.200-5.500-.200-.3-1.500-2-1.500-3.900s1-2.800 1.300-3.200c.4-.4.800-1 2.100-1Z"/></svg>

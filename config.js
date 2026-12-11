@@ -7,12 +7,16 @@ window.CHEF = {
   /* Chef: al llenar estos campos aparecen en la sección "Le chef" */
   chef: {
     nombre:"Florent Villard", foto:"",   // foto pendiente
-    entrada:"Nacido en un pueblito de los Alpes franceses, hoy cocina en Rionegro.",
+    entrada:"Una historia que se cocina con el corazón.",
     historia:[
-      "Florent Villard creció entre montañas, en un pequeño pueblo de los Alpes franceses. Allí la cocina se aprendía en casa, junto a las abuelas: de ellas recibió la tradición francesa, también las costumbres italianas y, sobre todo, el amor con el que se prepara la comida para los demás.",
-      "Después vino el viaje. Florent ha recorrido el mundo y ha vivido en Europa, África y América, conociendo otros ingredientes, otras mesas y otras maneras de compartirlas.",
-      "En Colombia se enamoró de la cultura, de sus materias primas y de su gente, y decidió establecerse en Rionegro.",
-      "Toda esa vida converge hoy en sus platos: la técnica francesa, la pasta hecha a mano y el cariño de la cocina de las abuelas, preparados con productos de esta tierra."
+      "Entre las montañas de los Alpes franceses, en un pequeño pueblo donde la cocina era parte de la vida familiar, comenzó la historia de Florent Villard.",
+      "Sus primeros recuerdos gastronómicos nacen alrededor de las mesas de sus abuelas. Entre recetas transmitidas de generación en generación, aromas familiares y largas horas en la cocina, descubrió la riqueza de la tradición francesa, las influencias italianas y, sobre todo, algo que marcaría para siempre su manera de cocinar: el amor de preparar algo especial para los demás.",
+      "Con el tiempo, el destino lo llevó a recorrer el mundo. Vivió en distintos países de Europa, África y América que se convirtieron en escenarios de nuevos encuentros, sabores, ingredientes y culturas que ampliaron su mirada sobre la gastronomía.",
+      "El camino lo trajo a Colombia, una tierra de extraordinaria riqueza, donde encontró una cultura que lo cautivó, productos que despertaron su creatividad y personas que lo hicieron sentir en casa. Fue aquí, en Rionegro, donde decidió echar raíces y dar vida a una nueva etapa de su historia.",
+      "Hoy, en cada preparación de LE CHEF GOURMET se encuentran esos recuerdos y experiencias: la sensibilidad de la cocina francesa, la tradición italiana de la pasta artesanal y la calidez de aquellas cocinas familiares donde todo comienza con buenos ingredientes y mucho cariño.",
+      "Una cocina que reúne dos mundos, respeta sus raíces y celebra los sabores de esta tierra.",
+      "Porque detrás de cada plato hay una historia, y detrás de cada historia, una pasión por compartir.",
+      "<em class=\"bienvenue\">Bienvenue à notre table.</em>"
     ]
   },
 

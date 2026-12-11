@@ -239,3 +239,22 @@ h2,.lema{display:flex;flex-direction:column;line-height:1;gap:.12em}
 .adios::before{margin:0 auto .3em;width:1.5rem;height:1.8rem}
 .sin-foto span{font-size:0}.sin-foto span::before{width:3.4rem;height:4rem}
 .pestanas{position:relative}
+
+/* trío de fotos verticales (capítulo del chef) */
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0}
+.trio img{width:100%;aspect-ratio:3/5;object-fit:cover}
+.trio img:nth-child(2){margin-top:34px}
+.trio img:only-child{grid-column:1/-1;aspect-ratio:3/4;margin:0}
+/* Instagram */
+.insta{padding:90px 0;background:var(--marfil);text-align:center}
+.insta-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:36px 0 22px}
+.insta-grid img{width:100%;aspect-ratio:1;object-fit:cover;display:block;transition:opacity .2s}
+.insta-grid a:hover img{opacity:.82}
+.insta p a{font:italic 1.3rem var(--serif);color:var(--vino)}
+/* pestaña fija de reserva */
+.pestana{position:fixed;z-index:24;right:0;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;padding:18px 10px;background:var(--vino);color:var(--marfil);font:500 1.05rem var(--serif);letter-spacing:.2em;text-transform:uppercase;border:1px solid var(--oro);border-right:0;padding-right:calc(10px + env(safe-area-inset-right,0px));transition:opacity .25s}
+.pestana.oculta{opacity:0;pointer-events:none}
+@media (max-width:860px){.insta-grid{grid-template-columns:repeat(3,1fr)}.pestana{display:none}.insta{padding:64px 0}}
+
+.bienvenue{font:italic 1.5rem var(--serif);color:var(--vino)}
+#bio p:last-child{margin-top:26px}
