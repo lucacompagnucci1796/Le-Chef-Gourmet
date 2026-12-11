@@ -8,7 +8,6 @@
 <meta property="og:title" content="Le Chef Gourmet · Rionegro">
 <meta property="og:image" content="public/images/bourguignon.webp">
 <link rel="icon" href="favicon.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -19,7 +18,8 @@
   <nav aria-label="Principal">
     <a href="#chef">El chef</a>
     <a href="#carta">La carta</a>
-    <a href="#galeria">Galería</a>
+    <a href="#pasta">Pasta fresca</a>
+    <a href="#eventos">Eventos</a>
     <a href="#opiniones">Opiniones</a>
     <a href="#visita">Visítenos</a>
   </nav>
@@ -29,22 +29,26 @@
 <main id="inicio">
   <section class="portada">
     <div class="portada-texto">
-      <img class="medallon" src="public/images/logo.webp" alt="Le Chef Gourmet, pâtes artisanales, cuisine faite main">
-      <h1>Cocina francesa y pasta hecha a mano, en Rionegro</h1>
-      <p>La mesa de un chef francés. Venga a sentarse, sin prisa.</p>
+      <div class="medallon"><img src="public/images/logo.webp" alt="Le Chef Gourmet, pâtes artisanales, cuisine faite main"></div>
+      <h1 class="lema"><span class="cur">Cocina francesa</span> <span class="gou">y pasta fresca</span></h1>
+      <p>La mesa del chef Florent Villard. Venga a sentarse, sin prisa.</p>
       <div class="acciones">
         <a class="boton boton-oro" href="#reserva">Reservar mesa</a>
         <a class="boton boton-linea" href="#carta">Ver la carta</a>
       </div>
     </div>
-    <figure class="portada-foto"><img src="public/images/bourguignon.webp" alt="Bœuf Bourguignon sobre tagliatelle artesanal" fetchpriority="high"></figure>
+    <figure class="portada-foto" id="portada-media">
+      <img class="lateral" src="public/images/pates-noir-alto.webp" alt="Tagliatelle a la tinta de calamar con camarones">
+      <img src="public/images/bourguignon.webp" alt="Bœuf Bourguignon sobre tagliatelle artesanal" fetchpriority="high">
+      <img class="lateral" src="public/images/cocotte.webp" alt="Bourguignon cocinándose a fuego lento">
+    </figure>
   </section>
   <div class="ribete" aria-hidden="true"></div>
 
   <section class="maison" id="chef">
     <div class="ancho maison-grid">
       <div>
-        <h2>Le chef</h2>
+        <h2><span class="cur">Florent</span> <span class="gou">Villard</span></h2>
         <p class="entrada" id="historia">Detrás de Le Chef Gourmet hay un chef francés que cocina en Antioquia.</p>
         <div id="bio">
           <p>En su mesa las recetas francesas conviven con la tradición italiana de la pasta fresca. El tagliatelle es artesanal, los guisos se cocinan lentamente y cada plato necesita su tiempo.</p>
@@ -52,7 +56,7 @@
         </div>
         <div class="acciones"><a class="boton boton-vino" href="#reserva">Sentarse a su mesa</a></div>
       </div>
-      <figure class="arco" id="retrato"><div class="sin-foto"><span aria-hidden="true">⚜</span><p>Retrato del chef<br>próximamente</p></div></figure>
+      <figure class="arco" id="retrato"><div class="sin-foto"><span aria-hidden="true">⚜</span><p>Retrato de Florent Villard<br>próximamente</p></div></figure>
     </div>
   </section>
 
@@ -61,7 +65,7 @@
       <img src="public/images/cocotte.webp" alt="Cocotte con res, zanahoria, champiñones y hierbas en vino tinto" loading="lazy">
     </figure>
     <div class="savoir-texto">
-      <h2 id="t-savoir">Le Bourguignon, de cerca</h2>
+      <h2 id="t-savoir"><span class="cur">Le Bourguignon</span> <span class="gou">de cerca</span></h2>
       <p>Toque cada punto de la cocotte para descubrir lo que lleva nuestro guiso.</p>
       <div class="detalle" aria-live="polite"><h3 id="ing-nombre"></h3><p id="ing-texto"></p></div>
       <a class="boton boton-linea" href="#carta">Verlo en la carta</a>
@@ -70,7 +74,7 @@
 
   <section class="carta" id="carta">
     <div class="ancho">
-      <h2>La carta</h2>
+      <h2><span class="cur">La carta</span></h2>
       <div class="pestanas" role="tablist" aria-label="Secciones de la carta" id="pestanas"></div>
       <div class="carta-grid">
         <div id="platos"></div>
@@ -82,7 +86,7 @@
 
   <section class="dia" aria-labelledby="t-dia">
     <div class="ancho">
-      <h2 id="t-dia">Le menu du jour</h2>
+      <h2 id="t-dia"><span class="cur">Le menu</span> <span class="gou">du jour</span></h2>
       <p>Cada día la casa propone un almuerzo completo. Pregunte por él al llegar a la mesa, o consúltelo antes en Instagram y WhatsApp.</p>
       <div class="acciones">
         <a class="boton boton-linea-oscura" data-ig target="_blank" rel="noopener">Verlo en Instagram</a>
@@ -91,9 +95,36 @@
     </div>
   </section>
 
+  <section class="pasta" id="pasta" aria-labelledby="t-pasta">
+    <figure><img src="public/images/pasta-fresca.webp" alt="Tagliatelle fresco saliendo de la máquina de cortar" loading="lazy"></figure>
+    <div class="pasta-in">
+      <h2 id="t-pasta"><span class="cur">Pasta fresca</span> <span class="gou">para su casa</span></h2>
+      <p class="entrada">Sin cocinar, recién hecha por el chef, para que la prepare en su cocina.</p>
+      <p>Cada <strong id="dia-pasta"></strong> hacemos pasta fresca para llevar. Se prepara por encargo: escríbanos antes y la apartamos para usted.</p>
+      <div class="acciones"><a class="boton boton-vino" data-wa="Hola, quisiera encargar pasta fresca sin cocinar para llevar. Cantidad: " target="_blank" rel="noopener">Encargar pasta fresca</a></div>
+    </div>
+  </section>
+
+  <section class="eventos" id="eventos" aria-labelledby="t-ev">
+    <figure><img src="public/images/empanadas.webp" alt="Empanadas doradas con salsa verde" loading="lazy"></figure>
+    <div class="eventos-texto">
+      <h2 id="t-ev"><span class="gou">Para sus</span> <span class="cur">eventos</span></h2>
+      <p>Preparamos productos especiales por encargo para celebraciones y reuniones.</p>
+      <form id="form-ev" novalidate>
+        <div class="ev-fila"><label for="ev-emp">Empanaditas<small id="ev-precio"></small></label><input id="ev-emp" type="number" min="0" step="1" value="0" inputmode="numeric"></div>
+        <div class="ev-fila"><label for="ev-san">Sándwiches de pollo<small>Precio según el pedido</small></label><input id="ev-san" type="number" min="0" step="1" value="0" inputmode="numeric"></div>
+        <div class="ev-fila"><label for="ev-fecha">Fecha del evento</label><input id="ev-fecha" type="date"></div>
+        <p class="ev-total" id="ev-total" aria-live="polite"></p>
+        <p class="error" id="ev-error" role="alert" hidden></p>
+        <button class="boton boton-linea" type="submit">Pedir cotización por WhatsApp</button>
+        <p class="aviso" id="ev-aviso" hidden><a id="ev-enlace" target="_blank" rel="noopener">Abrir WhatsApp</a></p>
+      </form>
+    </div>
+  </section>
+
   <section class="galeria" id="galeria">
     <div class="ancho galeria-cabeza">
-      <h2>Galería</h2>
+      <h2><span class="cur">Galería</span></h2>
       <div class="flechas"><button type="button" id="ant" aria-label="Fotos anteriores">‹</button><button type="button" id="sig" aria-label="Fotos siguientes">›</button></div>
     </div>
     <div class="ancho filtros" id="filtros" role="group" aria-label="Filtrar fotos"></div>
@@ -102,7 +133,7 @@
 
   <section class="opiniones" id="opiniones" aria-labelledby="t-op">
     <div class="ancho">
-      <h2 id="t-op">Opiniones</h2>
+      <h2 id="t-op"><span class="cur">Opiniones</span></h2>
       <p class="nota-cifra"><span id="nota"></span><span class="estrellas" id="estrellas" role="img"></span></p>
       <p id="nota-pie"></p>
       <div class="resenas" id="resenas" hidden></div>
@@ -116,7 +147,7 @@
   <section class="reserva" id="reserva">
     <div class="ancho reserva-grid">
       <div id="visita">
-        <h2>Reserve su mesa</h2>
+        <h2><span class="cur">Reserve</span> <span class="gou">su mesa</span></h2>
         <p>Elija el día y cuántos serán. Su solicitud se envía por WhatsApp y la casa le confirma la disponibilidad.</p>
         <ul class="datos">
           <li><strong>WhatsApp</strong><span><span id="tel"></span> <button type="button" id="copiar">Copiar número</button></span></li>
@@ -124,6 +155,7 @@
           <li><strong>Dirección</strong><span><span id="dir"></span><br><a data-maps="ver" target="_blank" rel="noopener">Cómo llegar</a></span></li>
           <li><strong>Horario</strong><span id="hor"></span></li>
         </ul>
+        <iframe class="mapa" id="mapa" title="Mapa de Le Chef Gourmet en Rionegro" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Le%20Chef%20Gourmet%20Cl.%2025%20%2354-21%20Rionegro%20Antioquia&hl=es&z=16&output=embed"></iframe>
       </div>
       <form id="form" novalidate>
         <label for="f-nombre">Nombre</label><input id="f-nombre" autocomplete="name" required>

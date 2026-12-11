@@ -5,7 +5,23 @@ window.CHEF = {
   telefono: "+57 321 538 2583",
   instagram: "https://www.instagram.com/le.chefgourmet",
   /* Chef: al llenar estos campos aparecen en la sección "Le chef" */
-  chef: { nombre:"", foto:"", historia:[] },   // pendiente
+  chef: {
+    nombre:"Florent Villard", foto:"",   // foto pendiente
+    entrada:"Nacido en un pueblito de los Alpes franceses, hoy cocina en Rionegro.",
+    historia:[
+      "Florent Villard creció entre montañas, en un pequeño pueblo de los Alpes franceses. Allí la cocina se aprendía en casa, junto a las abuelas: de ellas recibió la tradición francesa, también las costumbres italianas y, sobre todo, el amor con el que se prepara la comida para los demás.",
+      "Después vino el viaje. Florent ha recorrido el mundo y ha vivido en Europa, África y América, conociendo otros ingredientes, otras mesas y otras maneras de compartirlas.",
+      "En Colombia se enamoró de la cultura, de sus materias primas y de su gente, y decidió establecerse en Rionegro.",
+      "Toda esa vida converge hoy en sus platos: la técnica francesa, la pasta hecha a mano y el cariño de la cocina de las abuelas, preparados con productos de esta tierra."
+    ]
+  },
+
+  /* Portada: para usar video, copie el archivo en public/video/ y escriba su ruta */
+  video: "public/video/pasta-h.mp4",        // computador (horizontal)
+  videoMovil: "public/video/pasta-v.mp4",   // celular (vertical)
+
+  diaPasta: "martes",        // día de pasta fresca para llevar
+  precioEmpanada: 3500,
 
   /* Datos de la ficha de Google Maps, consultados el 10/12/2026. Confirmar con el chef. */
   direccion: "Cl. 25 #54-21, Rionegro, Antioquia",
@@ -17,7 +33,13 @@ window.CHEF = {
     opinar:"https://search.google.com/local/writereview?placeid=ChIJcY8qS-6fRo4RHopfj3cOTKg" },
 
   /* Reseñas REALES copiadas de Google, con permiso. Ej.: { texto:"…", autor:"Nombre", estrellas:5 } */
-  resenas: [],
+  resenas: [
+    { texto: "La comida es muy buena, la carta trae opciones de platos franceses e italianos, el servicio por parte del chef es muy bueno y tienes la oportunidad de disfrutar pasta artesanal muy deliciosa hecha ahí mismo en el restaurante.", autor: "David Olarte", estrellas: 5 },
+    { texto: "El lugar es simplemente maravilloso, ver como preparan la pasta, la excelente atención de las personas que trabajan allí, de verdad es mágico. La comida es deliciosa, ¡de verdad que es lo mejor que he probado en la vida! Si les ofrecen el postre, acepten, es delicioso.", autor: "Michel Arias Ortiz", estrellas: 5 },
+    { texto: "Qué delicia, una verdadera experiencia y gente maravillosa.", autor: "Santiago Molina", estrellas: 5 },
+    { texto: "La mejor comida de la ciudad. No encontrarás un chef mejor en ningún otro lugar. ¡La mejor lasaña que he comido en Colombia!", autor: "Harvey Kaplan", estrellas: 5 },
+    { texto: "Excelente lugar y experiencia, la persona que atiende es muy amable, su comida es deliciosa preparada en el momento…", autor: "Brayan Restrepo Duque", estrellas: 5 }
+  ],
 
   /* Puntos de la foto de la cocotte (x, y en %) */
   ingredientes: [
@@ -87,6 +109,7 @@ window.CHEF = {
     ["limonada","Limonada","Bebidas"],
     ["poulet","Lord Poulet","Clásicos"],
     ["cookie","Classique cookie","Postres"],
-    ["brownie","Brownie","Postres"]
+    ["brownie","Brownie","Postres"],
+    ["empanadas","Empanaditas","Clásicos"]
   ]
 };

@@ -12,9 +12,45 @@
   document.querySelectorAll('[data-maps]').forEach(function (a) { a.href = C.google[a.dataset.maps]; });
 
   /* Chef */
-  if (C.chef.nombre) $('#historia').textContent = C.chef.nombre + ', chef francés, es quien cocina en Le Chef Gourmet.';
+  if (C.chef.entrada) $('#historia').textContent = C.chef.entrada;
   if (C.chef.historia.length) $('#bio').innerHTML = C.chef.historia.map(function (t) { return '<p>' + t + '</p>'; }).join('');
   if (C.chef.foto) $('#retrato').innerHTML = '<img src="' + C.chef.foto + '" alt="El chef de Le Chef Gourmet">';
+
+  /* Video de portada; las fotos quedan como respaldo si no carga */
+  if (C.video) {
+    var media = $('#portada-media'), fotos = [].slice.call(media.children);
+    var movil = matchMedia('(max-width: 860px)').matches, src = movil && C.videoMovil ? C.videoMovil : C.video;
+    var v = document.createElement('video'), pausa = document.createElement('button');
+    var quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true; v.autoplay = !quieto;
+    v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
+    v.setAttribute('aria-label', 'Video: la pasta fresca, de la harina a la mesa');
+    v.poster = src.replace('.mp4', '.jpg');
+    v.controls = quieto;
+    v.onerror = function () { v.remove(); media.classList.remove('con-video'); fotos.forEach(function (f) { media.appendChild(f); }); };
+    fotos.forEach(function (f) { f.remove(); });
+    media.classList.add('con-video'); media.append(v); v.src = src;
+  }
+
+  /* Pasta fresca y eventos */
+  $('#dia-pasta').textContent = C.diaPasta;
+  $('#ev-precio').textContent = dinero(C.precioEmpanada) + ' cada una';
+  var cant = function (id) { return Math.max(0, Math.floor(+$(id).value || 0)); };
+  var total = function () {
+    var n = cant('#ev-emp');
+    $('#ev-total').textContent = n ? n + ' empanaditas: ' + dinero(n * C.precioEmpanada) : '';
+  };
+  $('#ev-emp').oninput = total;
+  var hoyLocal = new Date(); $('#ev-fecha').min = new Date(hoyLocal - hoyLocal.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  $('#form-ev').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var em = cant('#ev-emp'), sa = cant('#ev-san'), f = $('#ev-fecha').value;
+    var err = !em && !sa ? 'Indique cuántas empanaditas o sándwiches necesita.' : !f ? 'Elija la fecha del evento.' : f < $('#ev-fecha').min ? 'Elija una fecha a partir de hoy.' : '';
+    $('#ev-error').textContent = err; $('#ev-error').hidden = !err; $('#ev-aviso').hidden = !!err;
+    if (err) return;
+    var url = wa('Hola, quisiera cotizar un pedido para un evento.\nFecha: ' + f.split('-').reverse().join('/') + (em ? '\nEmpanaditas: ' + em + ' (' + dinero(em * C.precioEmpanada) + ')' : '') + (sa ? '\nSándwiches de pollo: ' + sa : ''));
+    $('#ev-enlace').href = url; window.open(url, '_blank', 'noopener');
+  });
 
   /* Opiniones */
   var estrellas = function (n) { return '★★★★★'.slice(0, Math.round(n)); };
