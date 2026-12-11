@@ -29,7 +29,7 @@ window.CHEF = {
 
   /* Datos de la ficha de Google Maps, consultados el 10/12/2026. Confirmar con el chef. */
   direccion: "Cl. 25 #54-21, Rionegro, Antioquia",
-  horario: ["Martes a sábado: 12:30 a 9:00 p. m.", "Domingo: 3:00 a 9:00 p. m."],
+  horario: ["Martes a sábado: 12:30 a 9:00 p. m.", "Domingo: 3:00 a 9:00 p. m."],
   /* Horas por día para validar reservas (0 = domingo). Un día sin dato = cerrado. */
   atencion: { 0:["15:00","21:00"], 2:["12:30","21:00"], 3:["12:30","21:00"], 4:["12:30","21:00"], 5:["12:30","21:00"], 6:["12:30","21:00"] },
   google: { nota:5, total:15, fecha:"diciembre de 2026",

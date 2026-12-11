@@ -258,3 +258,6 @@ h2,.lema{display:flex;flex-direction:column;line-height:1;gap:.12em}
 
 .bienvenue{font:italic 1.5rem var(--serif);color:var(--vino)}
 #bio p:last-child{margin-top:26px}
+
+footer .medallon-pie{--d:170px;--aro:11px;margin:11px auto 34px}
+footer .medallon-pie img{width:100%;margin:0}
