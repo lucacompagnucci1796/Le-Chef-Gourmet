@@ -1,0 +1,92 @@
+/* LE CHEF GOURMET · Aquí se cambian precios, platos, contacto y datos pendientes.
+   Un dato vacío ("") no se muestra: no se inventa nada. */
+window.CHEF = {
+  whatsapp: "573215382583",
+  telefono: "+57 321 538 2583",
+  instagram: "https://www.instagram.com/le.chefgourmet",
+  /* Chef: al llenar estos campos aparecen en la sección "Le chef" */
+  chef: { nombre:"", foto:"", historia:[] },   // pendiente
+
+  /* Datos de la ficha de Google Maps, consultados el 10/12/2026. Confirmar con el chef. */
+  direccion: "Cl. 25 #54-21, Rionegro, Antioquia",
+  horario: ["Martes a sábado: 12:30 a 9:00 p. m.", "Domingo: 3:00 a 9:00 p. m."],
+  /* Horas por día para validar reservas (0 = domingo). Un día sin dato = cerrado. */
+  atencion: { 0:["15:00","21:00"], 2:["12:30","21:00"], 3:["12:30","21:00"], 4:["12:30","21:00"], 5:["12:30","21:00"], 6:["12:30","21:00"] },
+  google: { nota:5, total:15, fecha:"diciembre de 2026",
+    ver:"https://maps.google.com/?cid=12127083803271203358",
+    opinar:"https://search.google.com/local/writereview?placeid=ChIJcY8qS-6fRo4RHopfj3cOTKg" },
+
+  /* Reseñas REALES copiadas de Google, con permiso. Ej.: { texto:"…", autor:"Nombre", estrellas:5 } */
+  resenas: [],
+
+  /* Puntos de la foto de la cocotte (x, y en %) */
+  ingredientes: [
+    { x:31, y:69, n:"La res", t:"Trozos de res cocinados lentamente hasta quedar tiernos." },
+    { x:22, y:30, n:"El vino tinto", t:"La base del guiso: la res se cuece despacio en vino tinto." },
+    { x:54, y:24, n:"La zanahoria", t:"Aporta dulzor y color al fondo de cocción." },
+    { x:28, y:57, n:"Los champiñones", t:"Absorben la salsa y suman textura." },
+    { x:56, y:47, n:"Las hierbas", t:"Hierbas aromáticas que perfuman todo el guiso." }
+  ],
+
+  /* disponible: false oculta un plato sin borrarlo */
+  carta: [
+    { id:"francais", nombre:"Classique français", es:"La cocina francesa", platos:[
+      { n:"Bœuf Bourguignon", p:31000, img:"bourguignon", d:"Guiso clásico de res cocinado lentamente en vino tinto con zanahoria, cebolla, champiñones y hierbas aromáticas.", x:"A elección con arroz o con nuestra pasta artesanal." },
+      { n:"Salmón en papillote", p:45000, img:"salmon", d:"Filete de salmón horneado en papillote con zanahoria y pimentón salteados al wok, bañado en salsa beurre blanc.", x:"A elección con arroz o pasta." },
+      { n:"Lord Poulet", p:22000, img:"poulet", d:"Sándwich en baguette con pollo, tomate y dos quesos gratinados al horno, con salsa de la casa de tomate cherry o pimentón.", x:"Con papas caseras naturales o a las finas hierbas: +$5.000." },
+      { n:"Porción de papas, 300 g", p:10000, d:"Naturales o a las finas hierbas." }
+    ]},
+    { id:"italien", nombre:"Artisan italien", es:"Pastas hechas en casa", platos:[
+      { n:"Pâtes pollo", p:25000, img:"pates-pollo", d:"Tagliatelle artesanal con trozos de pollo, en salsa de la casa de pimentón o tomate cherry." },
+      { n:"Pâtes camarones", p:31000, img:"pates-camarones", d:"Tagliatelle artesanal con camarones en salsa de ajo, cebolla, tomate y paprika ahumada." },
+      { n:"Pâtes noir camarones", p:33000, img:"pates-noir", d:"Tagliatelle a la tinta de calamar con camarones en salsa de ajo, cebolla, tomate y paprika ahumada." },
+      { n:"Lasagna bolognesa", p:26000, img:"lasagna", d:"Capas de pasta artesanal con salsa boloñesa y bechamel, gratinada con queso americano semimadurado.", x:"Porción de pan baguette: +$5.000." }
+    ]},
+    { id:"desserts", nombre:"Desserts", es:"Los postres", platos:[
+      { n:"Mousse française", p:7000, img:"mousse", d:"Suave y aireada. Classique (limón y naranja) o parfait (maracuyá y naranja), según disponibilidad." },
+      { n:"Classique cookie", p:3000, img:"cookie", d:"Galleta con chips de chocolate y un toque de ralladura de limón." },
+      { n:"Brownie", p:5000, img:"brownie", d:"Chocolate en polvo y en pasta, mantequilla y un toque aromático de maracuyá." },
+      { n:"Petit tiramisú", p:4000, img:"tiramisu", d:"Galleta bañada en café, crema de mascarpone y chocolate en polvo." },
+      { n:"Macaron", p:5000, img:"macaron", d:"Galleta francesa de harina de almendras con relleno cremoso de frutas." }
+    ]},
+    { id:"fraiches", nombre:"Boissons fraîches", es:"Bebidas frías", platos:[
+      { n:"Soda saborizada", p:9000, img:"sodas", d:"Frutos amarillos, rojos o tamarindo en concentrado natural." },
+      { n:"Jugo natural en agua", p:7000, d:"Fresa, lulo, tamarindo, mango o guanábana." },
+      { n:"Jugo natural en leche", p:9000 },
+      { n:"Limonada de coco o piña colada", p:11000, img:"limonada" },
+      { n:"Limonada coco café", p:12000 },
+      { n:"Hatsu", p:9000, img:"botellas", d:"Amarillo o morado." },
+      { n:"Tres Cordilleras", p:11000 },
+      { n:"Pilsen", p:6000 },
+      { n:"Copa de vino", p:14000 },
+      { n:"Soda", p:4000 },
+      { n:"Coca-Cola personal", p:4500 },
+      { n:"Coca-Cola mediana", p:7000 }
+    ]},
+    { id:"chaudes", nombre:"Boissons chaudes", es:"Bebidas calientes", platos:[
+      { n:"Café", p:3000, img:"cafe" },
+      { n:"Café au lait", p:5000, img:"cafe-postre" },
+      { n:"Capuchino", p:7000 },
+      { n:"Aromática", p:7000, img:"aromatica", d:"Frutos amarillos, rojos o tamarindo en concentrado natural." }
+    ]}
+  ],
+
+  /* [foto, título, filtro] */
+  galeria: [
+    ["pates-noir-alto","Pâtes noir camarones","Pastas"],
+    ["mousse-entera","Mousse de cítricos","Postres"],
+    ["bourguignon","Bœuf Bourguignon","Clásicos"],
+    ["sodas","Sodas saborizadas","Bebidas"],
+    ["lasagna","Lasagna bolognesa","Pastas"],
+    ["salmon","Salmón en papillote","Clásicos"],
+    ["tiramisu","Petit tiramisú","Postres"],
+    ["pates-camarones","Pâtes camarones","Pastas"],
+    ["cafe-postre","Café y mousse","Bebidas"],
+    ["macaron","Macarons","Postres"],
+    ["pates-pollo","Pâtes pollo","Pastas"],
+    ["limonada","Limonada","Bebidas"],
+    ["poulet","Lord Poulet","Clásicos"],
+    ["cookie","Classique cookie","Postres"],
+    ["brownie","Brownie","Postres"]
+  ]
+};
